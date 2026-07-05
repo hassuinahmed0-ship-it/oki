@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>For Koki ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="blur-overlay" id="blur-overlay" aria-hidden="true"></div>
+
+  <button id="lang-toggle" type="button" aria-label="Switch language">
+    <span id="lang-en" class="lang-active">EN</span>
+    <span class="lang-divider">|</span>
+    <span id="lang-tr">TR</span>
+  </button>
+
+  <!-- 0: Tap (iPhone audio) -->
+  <section id="tap-start" class="screen active">
+    <div class="magic-orb"></div>
+    <p class="eyebrow" data-i18n="eyebrow">✦ a gift for you ✦</p>
+    <h1 class="tap-title" data-i18n="tapTitle">Tap to Begin</h1>
+    <p class="tap-sub" data-i18n="tapSub">A little surprise awaits...</p>
+    <div class="tap-ring"></div>
+  </section>
+
+  <!-- 1: Loading -->
+  <section id="loading" class="screen">
+    <div class="embers">
+      <span class="ember"></span><span class="ember"></span><span class="ember"></span>
+      <span class="ember"></span><span class="ember"></span><span class="ember"></span>
+    </div>
+    <h2 class="loading-en">Loading...</h2>
+    <p class="loading-tr">Yükleniyor...</p>
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+  </section>
+
+  <!-- 2: Timer -->
+  <section id="timer" class="screen">
+    <p class="timer-hint" data-i18n="timerHint">You have one minute to decide...</p>
+    <div class="timer-circle">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffd700"/>
+            <stop offset="100%" stop-color="#ff6b9d"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="50" cy="50" r="45"/>
+        <circle class="progress" id="timer-progress" cx="50" cy="50" r="45"/>
+      </svg>
+      <span class="timer-num" id="timer-num">60</span>
+    </div>
+    <div class="btn-group" id="timer-btns">
+      <button class="btn btn-start" id="btn-start" data-i18n="start">Start</button>
+      <button class="btn btn-dont" id="btn-dont" data-i18n="dontStart">Don't Start</button>
+    </div>
+  </section>
+
+  <!-- 3: Threats -->
+  <section id="threats" class="screen">
+    <div id="cat-zone"></div>
+    <p class="threat-en" id="threat-en"></p>
+    <p class="threat-tr" id="threat-tr"></p>
+    <div class="btn-group">
+      <button class="btn btn-start" id="btn-start-2" data-i18n="start">Start</button>
+      <button class="btn btn-dont" id="btn-dont-2" data-i18n="dontStart">Don't Start</button>
+    </div>
+  </section>
+
+  <!-- 4: Memories -->
+  <section id="memories" class="screen">
+    <div class="mem-bg" id="mem-bg"></div>
+    <div class="mem-overlay"></div>
+    <div class="mem-content">
+      <div class="photo-frame" id="photo-frame">
+        <img id="memory-img" src="" alt="">
+        <div class="photo-shield"></div>
+      </div>
+      <p class="photo-cap" id="photo-cap"></p>
+      <div class="photo-dots" id="photo-dots"></div>
+    </div>
+  </section>
+
+  <!-- 5: Final -->
+  <section id="final" class="screen">
+    <div class="final-bg" id="final-bg"></div>
+  <div class="final-bg-overlay"></div>
+    <div class="final-stack" id="final-stack">
+      <div class="final-card back-left"><img id="final-left" src="" alt=""></div>
+      <div class="final-card back-right"><img id="final-right" src="" alt=""></div>
+      <div class="final-card front"><img id="final-front" src="" alt=""></div>
+    </div>
+    <div class="heart-svg" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="64" height="64">
+        <path d="M50 88 C20 60, 5 40, 20 22 C30 12, 45 18, 50 28 C55 18, 70 12, 80 22 C95 40, 80 60, 50 88Z" fill="#ff6b9d"/>
+      </svg>
+    </div>
+    <h1 class="bday-en" data-i18n="happyBirthday">Happy Birthday, Koki!</h1>
+    <p class="bday-tr" data-i18n="happyBirthdayTr">İyi ki doğdun, Koki!</p>
+    <p class="bday-wish" data-i18n="wish">May your year be full of magic ✨</p>
+  </section>
+
+  <div id="confetti-zone"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
